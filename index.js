@@ -6,7 +6,7 @@ const vendorRoutes = require('./routes/vendorRoutes');
 const bodyParser = require('body-parser');
 const firmRoutes = require('./routes/firmRoutes');
 const productRoutes = require('./routes/productRoutes')
-const PORT = 3000 ; 
+const PORT = process.env.PORT || 3000 ; 
 const path  = require('path')
 dotEnv.config()
 app.use(express.json());
@@ -20,7 +20,7 @@ app.use('/uploads',express.static('uploads'));
 mongoose.connect(process.env.MONGO_URI)
 .then(()=>console.log("mongoDB connected successfully "))
 .catch((error)=>console.log(error))
-app.get("/home",(req,res)=>{
+app.get("/",(req,res)=>{
     res.send("welcome to Sweegy")
 })
 
