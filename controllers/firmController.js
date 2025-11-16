@@ -21,6 +21,7 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({ storage });
+
 const addFirm = async(req,res)=>{
   try{
       const {firmName,area,category,region,offer} = req.body;   
@@ -29,7 +30,9 @@ const addFirm = async(req,res)=>{
     if(!vendor){
         return res.status(404).json({message:"vendor not found"})
     }
-
+   if(vendor.firm.length > 0){
+    return res.status(404).json({message :"firm already exits"})
+   }
     const firm = new Firm({
         firmName,
         area,
@@ -41,13 +44,14 @@ const addFirm = async(req,res)=>{
     })
 
   const savedFirm =  await firm.save();
+  const firmId = savedFirm._id
 
   // push the firm id to vendor.firm array
   vendor.firm.push(savedFirm._id);
   await vendor.save();
 
   // return success response
-  return res.status(201).json({ message: 'firm created successfully', firm: savedFirm });
+  return res.status(201).json({ message: 'firm created successfully', firmId});
 
   }catch(error){
     console.error('addFirm error:', error);

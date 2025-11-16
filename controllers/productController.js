@@ -53,7 +53,7 @@ res.status(200).json(savesProduct)
     console.error('addProduct error:', error);
     res.status(500).json({message:"internal server error"})
 
-}
+}   
 };
 
 
@@ -80,6 +80,7 @@ const getProductByFirmId = async(req,res)=>{
         const restarentname = firm.firmName;
         const products = await product.find({firm:firmId})
         res.status(200).json({restarentname,products})
+        
 
     }catch(error){
         res.status(404).json("internal server error")
@@ -93,6 +94,7 @@ try{
  if(!deletedProduct){
     return res.status(404).json({error:"no product found"})
  }
+  res.status(200).json({ message: 'Product deleted successfully' });
 }catch(error){
     console.log(error);
     res.status(500).json({error:"internal server error"})

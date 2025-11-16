@@ -39,6 +39,7 @@ const venderRegister = async(req,res)=>{
 
 const venderLogin = async(req,res)=>{
     const {email,password} = req.body;
+    
     try{
 
         const vendor = await Vendor.findOne({email})
@@ -47,8 +48,10 @@ const venderLogin = async(req,res)=>{
             return res.status(400).json({message:"invalid credentials"})
         }
         const token = jwt.sign({vendorId :vendor._id},secretkey,{expiresIn:"1hr"})
+        
         res.status(200).json({mesage:"vendor logged in successfully",token})
         console.log("Logined in sucessfully",token,email)
+
     }catch(error){
       res.status(500).json({message:"internal server error"})   
     }
@@ -75,7 +78,8 @@ const getVendorById = async (req, res) => {
       console.log('No vendor found for ID:', id);
       return res.status(404).json({ message: 'Vendor not found' });
     }
-    res.status(200).json({ vendor });
+    const vendorFirmId = vendor.firm[0]._id
+    res.status(200).json({ vendor ,vendorFirmId});
   } catch (error) {
     console.error('Error in getVendorById:', error);
     res.status(500).json({ message: 'Internal server error' });
