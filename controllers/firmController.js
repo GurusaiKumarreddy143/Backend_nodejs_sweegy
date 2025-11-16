@@ -44,14 +44,15 @@ const addFirm = async(req,res)=>{
     })
 
   const savedFirm =  await firm.save();
-  const firmId = savedFirm._id
+  const firmId = savedFirm._id;
+  const firmNamenew = savedFirm.firmName
 
   // push the firm id to vendor.firm array
   vendor.firm.push(savedFirm._id);
   await vendor.save();
 
   // return success response
-  return res.status(201).json({ message: 'firm created successfully', firmId});
+  return res.status(201).json({ message: 'firm created successfully', firmId,firmNamenew});
 
   }catch(error){
     console.error('addFirm error:', error);
