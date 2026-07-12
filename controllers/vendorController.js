@@ -30,8 +30,8 @@ const venderRegister = async(req,res)=>{
         console.log("registered")
 
     }catch(error){
-        console.log(error)
-        res.status(500).json({message:"internal server error"})
+        console.error('venderRegister error:', error)
+        res.status(500).json({message:"internal server error", error: error.message})
     }
 
     
@@ -53,7 +53,8 @@ const venderLogin = async(req,res)=>{
         console.log("Logined in sucessfully",token,email)
 
     }catch(error){
-      res.status(500).json({message:"internal server error"})   
+      console.error('venderLogin error:', error)
+      res.status(500).json({message:"internal server error", error: error.message})   
     }
 }
 
