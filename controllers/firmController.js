@@ -49,6 +49,30 @@ const addFirm = async(req,res)=>{
 }
 
 
+const getAllFirms = async (req, res) => {
+  try {
+    const firms = await Firm.find({});
+    return res.status(200).json({ firms });
+  } catch (error) {
+    console.error('getAllFirms error:', error);
+    res.status(500).json({ message: "internal server error" });
+  }
+};
+
+const getFirmById = async (req, res) => {
+  try {
+    const { firmId } = req.params;
+    const firm = await Firm.findById(firmId).populate('products');
+    if (!firm) {
+      return res.status(404).json({ message: "firm not found" });
+    }
+    return res.status(200).json({ firm });
+  } catch (error) {
+    console.error('getFirmById error:', error);
+    res.status(500).json({ message: "internal server error" });
+  }
+};
+
 const deleteFirmById = async (req,res)=>{
   try{
   const firmId = req.params.firmId;
@@ -65,4 +89,9 @@ const deleteFirmById = async (req,res)=>{
 
 }
 
-module.exports = {addFirm:[upload.single("image"),addFirm]};
+module.exports = {
+  addFirm: [upload.single("image"), addFirm],
+  getAllFirms,
+  getFirmById,
+  deleteFirmById,
+};

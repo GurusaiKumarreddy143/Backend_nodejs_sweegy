@@ -79,7 +79,7 @@ const getVendorById = async (req, res) => {
       console.log('No vendor found for ID:', id);
       return res.status(404).json({ message: 'Vendor not found' });
     }
-    const vendorFirmId = vendor.firm[0]._id
+    const vendorFirmId = vendor.firm.length > 0 ? vendor.firm[0]._id : null;
     res.status(200).json({ vendor ,vendorFirmId});
   } catch (error) {
     console.error('Error in getVendorById:', error);
