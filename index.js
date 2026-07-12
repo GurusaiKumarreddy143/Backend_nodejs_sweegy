@@ -9,7 +9,6 @@ const bodyParser = require('body-parser');
 const firmRoutes = require('./routes/firmRoutes');
 const productRoutes = require('./routes/productRoutes')
 const PORT = process.env.PORT || 4000;
-const path  = require('path')
 
 if (!process.env.MONGO_URI) {
     console.error('MONGO_URI is not set. Create a .env file in the project root (see .env.example).');
@@ -26,7 +25,6 @@ mongoose.connect(process.env.MONGO_URI)
 app.use('/api/vendor',vendorRoutes)
 app.use('/api/firm',firmRoutes)
 app.use('/api/product',productRoutes)
-app.use('/uploads',express.static('uploads'));
 
 
 app.get("/",(req,res)=>{

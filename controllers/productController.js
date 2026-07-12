@@ -1,25 +1,12 @@
 
 
-const path = require('path');
-const fs = require('fs');
 const product = require('../models/Product');
 const multer = require('multer');
 const Firm = require('../models/Firm');
 
-const uploadDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, uploadDir);
-  },
-  filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-    cb(null, uniqueSuffix + path.extname(file.originalname)); 
-  }
-});
+// Vercel's filesystem is read-only/ephemeral, so keep uploads in memory
+// and persist them inline as base64 data URIs instead of writing to disk.
+const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 
@@ -27,7 +14,9 @@ const addProduct = async (req,res)=> {
 
 try{
     const {productName,price,category,bestSeller,description,region} = req.body;
-    const image = req.file ? req.file.filename : undefined;
+    const image = req.file
+      ? `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`
+      : undefined;
 
     const firmId = req.params.firmId;
     const firm = await Firm.findById(firmId);

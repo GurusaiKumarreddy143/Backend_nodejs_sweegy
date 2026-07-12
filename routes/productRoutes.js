@@ -9,11 +9,6 @@ const router = express.Router()
 router.post("/add-product/:firmId",productController.addProduct);
 router.get('/products',productController.getProduct);
 router.get('/productById/:firmId', productController.getProductByFirmId);
-router.get('/uploads/:imageName',(req,res)=>{
-    const imageName = req.params.imageName;
-    res.headersSent('Content-Type','image/jpeg')
-    res.sendFile(Path.join(__dirname,'..','uploads',imageName))
-})
 router.delete('/:productId',productController.deleteProductById)
 
 module.exports = router
